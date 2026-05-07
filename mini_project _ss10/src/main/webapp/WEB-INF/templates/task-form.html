@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm mới công việc</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .error-text { color: red; font-style: italic; font-size: 0.9em; }
+    </style>
+</head>
+<body class="container mt-5">
+<div class="card shadow">
+    <div class="card-header bg-primary text-white">
+        <h3>Nhập thông tin công việc</h3>
+    </div>
+    <div class="card-body">
+        <!-- th:object liên kết với đối tượng TaskItem từ Controller -->
+        <form th:action="@{/tasks/save}" th:object="${taskItem}" method="post">
+
+            <!-- Trường Title -->
+            <div class="mb-3">
+                <label class="form-label">Tên công việc:</label>
+                <input type="text" th:field="*{title}" class="form-control" placeholder="Ít nhất 5 ký tự">
+                <!-- Hiển thị lỗi (Yêu cầu 3.3) -->
+                <div class="error-text" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+            </div>
+
+            <!-- Trường Deadline -->
+            <div class="mb-3">
+                <label class="form-label">Hạn hoàn thành:</label>
+                <input type="date" th:field="*{deadline}" class="form-control">
+                <div class="error-text" th:if="${#fields.hasErrors('deadline')}" th:errors="*{deadline}"></div>
+            </div>
+
+            <!-- Trường Priority -->
+            <div class="mb-3">
+                <label class="form-label">Mức độ ưu tiên:</label>
+                <select th:field="*{priority}" class="form-select">
+                    <option value="">-- Chọn mức độ --</option>
+                    <option value="HIGH">HIGH</option>
+                    <option value="MEDIUM">MEDIUM</option>
+                    <option value="LOW">LOW</option>
+                </select>
+                <div class="error-text" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-success">Lưu dữ liệu</button>
+                <a th:href="@{/tasks}" class="btn btn-secondary">Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

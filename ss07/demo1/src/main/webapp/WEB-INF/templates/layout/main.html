@@ -1,0 +1,23 @@
+<html xmlns:th="http://www.thymeleaf.org" lang="en"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Homepage</title>
+    <link rel="stylesheet" th:href="@{/static/css/styles.css}">
+</head>
+<body>
+<header th:replace="~{fragment/header :: header}"></header>
+</header>
+
+<nav th:replace="~{fragment/navbar :: navbar}"></nav>
+
+</nav>
+
+<main layout:fragment="content">
+    <h2>Welcome to EduPath Application</h2>
+</main>
+
+<footer th:replace="~{fragment/footer :: footer}"></footer>
+</footer>
+</body>
+</html>

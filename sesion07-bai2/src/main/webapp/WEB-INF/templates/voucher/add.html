@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Voucher</title>
+</head>
+<body>
+
+<h2>HTML Forms</h2>
+
+<form th:action="@{/merchant/vourcher/add}" th:method="POST" th:object="${voucher}">
+
+    <label for="voucherCode">Voucher Code:</label><br>
+    <input th:field="*{voucherCode}" type="text" id="voucherCode" name="voucherCode"><br>
+
+    <label for="discontAmount">Discont Amount:</label><br>
+    <input th:field="*{discontAmount}" type="text" id="discontAmount" name="discontAmount"><br><br>
+
+    <label for="active">Active:</label><br>
+    <input th:field="*{active}" type="text" id="active" name="active"><br><br>
+
+    <input type="submit" value="Submit">
+</form>
+
+<p>If you click the "Submit" button, the form-data will be sent to the backend.</p>
+
+</body>
+</html>
